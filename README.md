@@ -26,7 +26,9 @@ Each JSON list displays in file order. To add an entry, copy an existing object 
 | Professional experience | [experience.json](src/data/experience.json) | Organization, role, period, and optional lines in the `details` array. Use `[]` for no extra lines. |
 | Education | [education.json](src/data/education.json) | Institution, degree, period, and detail lines for emphasis, minor, or other confirmed information. |
 | Technical capabilities | [capabilities.json](src/data/capabilities.json) | Group name in `area` and an ordered list of technologies in `items`. |
-| Contact | [contact.json](src/data/contact.json) | A link label and its destination in `href`. Use a complete HTTPS address or a `mailto:` link. GitHub and LinkedIn profile links also appear in the hero. |
+| Contact | [contact.json](src/data/contact.json) | A link label and its destination in `href`. Use a complete HTTPS address or a `mailto:` link. GitHub, LinkedIn, and email destinations also appear as icons in the hero. Use a descriptive label, such as “GitHub”, “LinkedIn”, or “Email Mingu”, for the accessible name. |
+
+**Background marks.** Experience and education show small contextual icons by default. To use an approved logo, create `src/assets/organizations/`, place a PNG, WebP, or SVG there, and set the entry’s `logo` field to the filename. Leave it empty for the contextual icon. The organization name beside it provides the accessible text.
 
 **Résumé and portrait.** Create `src/assets/profile/` and place your PDF at `src/assets/profile/resume.pdf` to enable the résumé links in navigation and Contact. Add a genuine photo at `src/assets/profile/portrait.webp` to enable the portrait beside the hero on tablet and desktop. The portrait uses a 3:4 crop, with the face best positioned in the upper half. Replace either file in place to update it. Run a fresh build after adding or removing a file.
 
@@ -57,6 +59,8 @@ Edit the custom properties in [global.css](src/styles/global.css) for shared col
 | File | Purpose |
 | --- | --- |
 | [index.astro](src/pages/index.astro) | Arranges homepage sections in reading order and builds navigation from available content. |
+| [Icon.astro](src/components/Icon.astro) | Inline monochrome icons and social brand marks. |
+| [BackgroundEntryHeading.astro](src/components/BackgroundEntryHeading.astro) | Shared organization heading with a local logo or contextual icon. |
 | [ProjectPreview.astro](src/components/ProjectPreview.astro) | Renders each project's text and optional image. |
 | [BaseLayout.astro](src/layouts/BaseLayout.astro) | Defines document metadata, navigation, skip link, and footer. |
 | [content.config.ts](src/content.config.ts) | Defines and validates the required project fields. |

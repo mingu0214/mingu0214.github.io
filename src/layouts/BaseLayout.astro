@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import Icon from '../components/Icon.astro';
 import profile from '../data/profile.json';
 
 interface Props {
@@ -34,7 +35,7 @@ const { title, description, navigation, resumeUrl } = Astro.props;
     </main>
     <footer class="site-footer container">
       <small>© {new Date().getUTCFullYear()} {profile.name}</small>
-      <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+      <a href="#top">Back to top <Icon name="up" size={14} /></a>
     </footer>
   </body>
 </html>

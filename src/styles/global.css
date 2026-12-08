@@ -11,6 +11,10 @@
   --color-paper: #f8f8f5;
   --color-surface: #edeee8;
   --color-ink: #20231f;
+  --color-frame: #e8ebe8;
+  --color-button-hover: #394039;
+  --type-label: 0.75rem;
+  --tap-size: 2.75rem;
   --color-muted: #535951;
   --color-line: #cdcec6;
   --color-focus: #38513f;
@@ -23,7 +27,7 @@
   --type-entry: clamp(1.1rem, 1rem + 0.5vw, 1.4rem);
   --section-padding: clamp(1.75rem, 3vw, 2.75rem);
   --type-meta: 0.8125rem;
-  --tracking-heading: -0.035em;
+  --tracking-heading: -0.03em;
   --space-s: 0.75rem;
   --space-m: clamp(1rem, 2vw, 1.5rem);
   --space-l: clamp(1.5rem, 3vw, 2.5rem);

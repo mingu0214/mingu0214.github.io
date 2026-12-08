@@ -32,11 +32,13 @@ const { title, context, description, image } = Astro.props;
     display: grid;
     align-items: center;
     aspect-ratio: var(--preview-ratio);
-    padding: var(--space-m);
+    padding: clamp(0.75rem, 1.5vw, 1.35rem);
     background: var(--color-surface);
     border-radius: var(--corner);
-    margin-bottom: var(--space-s);
+    margin-bottom: 1rem;
   }
+
+  .preview:has(img) { background: var(--color-frame); }
 
   .project-image {
     display: block;
@@ -61,14 +63,14 @@ const { title, context, description, image } = Astro.props;
 
   .context {
     color: var(--color-muted);
-    font-size: var(--type-meta);
+    font-size: var(--type-label);
     font-weight: 480;
-    letter-spacing: 0.035em;
+    letter-spacing: 0.055em;
     text-transform: uppercase;
   }
 
   h3 {
-    margin-block: 0.4rem;
+    margin-block: 0.35rem 0.5rem;
     font-size: var(--type-project);
     font-weight: 570;
     line-height: 1.2;

@@ -2,10 +2,11 @@
   {
     "institution": "University of Arizona",
     "degree": "Bachelor of Science in Information Science",
-    "period": "Expected May 2027",
+    "period": "Expected graduation: May 2027",
     "details": [
       "Emphasis in Artificial Intelligence",
       "Minor in Computer Science"
-    ]
+    ],
+    "logo": ""
   }
 ]
