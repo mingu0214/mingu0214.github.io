@@ -1,0 +1,92 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header id="top" class="site-header container" tabindex="-1">
+      <a class="wordmark" href="/">Mingu Ji</a>
+      <nav aria-label="Primary">
+        <a href="/#selected-work">Selected Work</a>
+        <a href="https://github.com/mingu0214">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+    <main id="main" class="container" tabindex="-1">
+      <slot />
+    </main>
+    <footer class="site-footer container">
+      <small>© {new Date().getUTCFullYear()} Mingu Ji</small>
+      <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .site-header,
+  .site-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0 var(--space-s);
+  }
+
+  .site-header {
+    min-height: clamp(4.75rem, 8vw, 6.25rem);
+    border-bottom: var(--rule);
+  }
+
+  .wordmark {
+    font-family: var(--font-display);
+    font-size: clamp(1.65rem, 3vw, 2rem);
+    line-height: 1;
+    letter-spacing: -0.045em;
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s) clamp(1rem, 3vw, 2.5rem);
+    font-size: 0.875rem;
+  }
+
+  .site-header a,
+  .site-footer a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3em;
+    min-height: 2.75rem;
+    text-decoration: none;
+  }
+
+  .site-header a:hover,
+  .site-footer a:hover {
+    text-decoration: underline;
+  }
+
+  .site-footer {
+    border-top: var(--rule);
+    padding-block: var(--space-s);
+    color: var(--color-muted);
+    font-size: 0.8125rem;
+  }
+
+  small {
+    font-size: inherit;
+  }
+</style>

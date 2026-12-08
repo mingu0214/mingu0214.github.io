@@ -1,0 +1,111 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const introduction = "I'm an Information Science student at the University of Arizona, interested in software development, artificial intelligence, and building products that solve real-world problems.";
+const projects = ['IM200 Sheet Mapper', 'CampusConnect'];
+---
+
+<BaseLayout title="Mingu Ji" description={introduction}>
+  <section class="introduction" aria-labelledby="headline">
+    <h1 id="headline">
+      Building practical solutions at the intersection of <em>AI, technology, and business.</em>
+    </h1>
+    <p>{introduction}</p>
+  </section>
+
+  <section class="work" aria-labelledby="selected-work">
+    <h2 id="selected-work" tabindex="-1">Selected Work</h2>
+    <ul role="list">
+      {projects.map((project) => <li>{project}</li>)}
+    </ul>
+  </section>
+</BaseLayout>
+
+<style>
+  .introduction {
+    display: grid;
+    align-items: end;
+    gap: var(--space-l);
+    padding-block: var(--section-space);
+  }
+
+  h1 {
+    max-width: 24ch;
+    font-family: var(--font-display);
+    font-size: var(--type-headline);
+    font-weight: 400;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+
+  h1 em {
+    color: var(--color-emphasis);
+  }
+
+  .introduction p {
+    max-width: 47ch;
+    color: var(--color-muted);
+    font-size: var(--type-body);
+    line-height: 1.65;
+  }
+
+  .work {
+    display: grid;
+    align-items: baseline;
+    gap: var(--space-m);
+    border-top: var(--rule);
+    padding-block: var(--section-inset) var(--section-space);
+  }
+
+  h2 {
+    width: fit-content;
+    scroll-margin-block: var(--space-m);
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    padding-block: var(--space-m);
+    font-size: var(--type-project);
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: -0.032em;
+  }
+
+  li:first-child {
+    padding-top: 0;
+  }
+
+  li + li {
+    border-top: var(--rule);
+  }
+
+  @media (min-width: 44rem) {
+    .work {
+      grid-template-columns: 1fr 2fr;
+    }
+  }
+
+  @media (min-width: 62rem) {
+    .introduction {
+      grid-template-columns: 2fr 1fr;
+      column-gap: var(--section-inset);
+    }
+
+    h1 em {
+      display: block;
+    }
+
+    .introduction p {
+      padding-bottom: 0.22em;
+    }
+  }
+</style>
