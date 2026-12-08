@@ -1,7 +1,6 @@
 ---
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
-import HomepageSection from '../components/HomepageSection.astro';
 import experience from '../data/experience.json';
 import education from '../data/education.json';
 import capabilities from '../data/capabilities.json';
@@ -14,11 +13,16 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 const projects = await getCollection('projects');
 projects.sort((a, b) => a.data.order - b.data.order || a.id.localeCompare(b.id));
 const hasProjects = projects.length > 0;
+const [resumeUrl] = Object.values(import.meta.glob<string>('/src/assets/profile/resume.pdf', {
+  eager: true, import: 'default', query: '?url&no-inline',
+}));
+const contactLinks = resumeUrl ? [...contacts, { label: 'Résumé', href: resumeUrl }] : contacts;
+const socialLinks = contacts.filter(({ href }) => /^https:\/\/(?:www\.)?(?:github\.com|linkedin\.com)\//i.test(href));
 const navigation = [
   { label: 'Work', href: '/#selected-work', visible: hasProjects },
   { label: 'Experience', href: '/#experience', visible: experience.length > 0 },
   { label: 'About', href: '/#about', visible: profile.about.length > 0 },
-  { label: 'Contact', href: '/#contact', visible: contacts.length > 0 },
+  { label: 'Contact', href: '/#contact', visible: contactLinks.length > 0 },
 ].filter((link) => link.visible);
 
 const [portrait] = Object.values(import.meta.glob<ImageMetadata>('/src/assets/profile/portrait.webp', {
@@ -26,10 +30,10 @@ const [portrait] = Object.values(import.meta.glob<ImageMetadata>('/src/assets/pr
 }));
 ---
 
-<BaseLayout title={profile.name} description={profile.introduction} navigation={navigation}>
+<BaseLayout title={profile.name} description={profile.introduction} navigation={navigation} resumeUrl={resumeUrl}>
   <section class="hero" aria-labelledby="intro-title">
     <div class="hero-copy">
-      <p class="identifier">{profile.identifier}</p>
+      <p class="label">{profile.identifier}</p>
       <h1 id="intro-title">{profile.greeting}</h1>
       <p class="headline">{profile.headline}</p>
       <p class="hero-detail">{profile.introduction}</p>
@@ -37,7 +41,7 @@ const [portrait] = Object.values(import.meta.glob<ImageMetadata>('/src/assets/pr
         {hasProjects && (
           <a class="work-link" href="#selected-work">Explore my work <span aria-hidden="true">↓</span></a>
         )}
-        {contacts.length > 0 && <a href="#contact">Contact <span aria-hidden="true">↓</span></a>}
+        {socialLinks.map(({ label, href }) => <a href={href}>{label} <span aria-hidden="true">↗</span></a>)}
       </div>
     </div>
     {portrait && <Image class="portrait" src={portrait} alt={profile.name} width={320} format="webp" />}
@@ -51,50 +55,70 @@ const [portrait] = Object.values(import.meta.glob<ImageMetadata>('/src/assets/pr
       </div>
     </section>
   )}
-  {experience.length > 0 && (
-    <HomepageSection id="experience" title="Professional experience">
-      {experience.map((entry) => (
-        <article class="record">
-          <div class="record-heading"><h3>{entry.organization}</h3><p class="period">{entry.period}</p></div>
-          <p>{entry.role}</p>
-          {entry.details.map((detail) => <p class="detail">{detail}</p>)}
-        </article>
-      ))}
-    </HomepageSection>
+  {(experience.length > 0 || education.length > 0) && (
+    <section class="band" aria-labelledby="background">
+      <h2 id="background">Background</h2>
+      <div class="background-columns">
+        {experience.length > 0 && (
+          <section aria-labelledby="experience">
+            <h3 class="label" id="experience" tabindex="-1">Professional experience</h3>
+            {experience.map((entry) => (
+              <article class="record">
+                <h4>{entry.organization}</h4>
+                <p>{entry.role}</p>
+                <p class="detail">{entry.period}</p>
+                {entry.details.map((detail) => <p class="detail">{detail}</p>)}
+              </article>
+            ))}
+          </section>
+        )}
+        {education.length > 0 && (
+          <section aria-labelledby="education">
+            <h3 class="label" id="education">Education</h3>
+            {education.map((entry) => (
+              <article class="record">
+                <h4>{entry.institution}</h4>
+                <p>{entry.degree}</p>
+                <p class="detail">{entry.period}</p>
+                {entry.details.map((detail) => <p class="detail">{detail}</p>)}
+              </article>
+            ))}
+          </section>
+        )}
+      </div>
+    </section>
   )}
-  {education.length > 0 && (
-    <HomepageSection id="education" title="Education">
-      {education.map((entry) => (
-        <article class="record">
-          <div class="record-heading"><h3>{entry.institution}</h3><p class="period">{entry.period}</p></div>
-          <p>{entry.degree}</p>
-          {entry.details.map((detail) => <p class="detail">{detail}</p>)}
-        </article>
-      ))}
-    </HomepageSection>
+
+  {(profile.about.length > 0 || capabilities.length > 0) && (
+    <div class="band about-columns">
+      {profile.about.length > 0 && (
+        <section aria-labelledby="about">
+          <h2 id="about" tabindex="-1">Beyond the code.</h2>
+          {profile.about.map((paragraph) => <p class="about-copy">{paragraph}</p>)}
+        </section>
+      )}
+      {capabilities.length > 0 && (
+        <section aria-labelledby="capabilities">
+          <h2 class="minor-title" id="capabilities">Technical capabilities</h2>
+          <dl class="capabilities">
+            {capabilities.map(({ area, items }) => (
+              <div><dt>{area}</dt><dd>{items.join(' · ')}</dd></div>
+            ))}
+          </dl>
+        </section>
+      )}
+    </div>
   )}
-  {profile.about.length > 0 && (
-    <HomepageSection id="about" title="About me">
-      {profile.about.map((paragraph) => <p class="about-copy">{paragraph}</p>)}
-    </HomepageSection>
-  )}
-  {capabilities.length > 0 && (
-    <HomepageSection id="capabilities" title="Technical capabilities">
-      <dl class="capabilities">
-        {capabilities.map(({ area, items }) => (
-          <div><dt>{area}</dt><dd>{items.join(' · ')}</dd></div>
-        ))}
-      </dl>
-    </HomepageSection>
-  )}
-  {contacts.length > 0 && (
-    <HomepageSection id="contact" title="Contact">
+
+  {contactLinks.length > 0 && (
+    <section class="contact" aria-labelledby="contact">
+      <h2 id="contact" tabindex="-1">Let's connect.</h2>
       <ul class="contact-links" role="list">
-        {contacts.map(({ label, href }) => (
+        {contactLinks.map(({ label, href }) => (
           <li><a href={href}>{label} <span aria-hidden="true">↗</span></a></li>
         ))}
       </ul>
-    </HomepageSection>
+    </section>
   )}
 </BaseLayout>
 
@@ -106,7 +130,8 @@ const [portrait] = Object.values(import.meta.glob<ImageMetadata>('/src/assets/pr
     padding-block: var(--section-space);
   }
 
-  .identifier {
+  .label {
+    margin: 0;
     color: var(--color-muted);
     font-size: 0.75rem;
     font-weight: 550;
@@ -115,7 +140,7 @@ const [portrait] = Object.values(import.meta.glob<ImageMetadata>('/src/assets/pr
   }
 
   h1 {
-    margin-block: var(--space-m) var(--space-s);
+    margin-block: var(--space-s);
     font-size: var(--type-headline);
     font-weight: 580;
     line-height: 1.08;
@@ -183,7 +208,7 @@ const [portrait] = Object.values(import.meta.glob<ImageMetadata>('/src/assets/pr
 
   .projects {
     display: grid;
-    gap: var(--space-l);
+    gap: var(--column-gap);
     margin-top: var(--space-m);
   }
 
@@ -193,71 +218,100 @@ const [portrait] = Object.values(import.meta.glob<ImageMetadata>('/src/assets/pr
     }
   }
 
-  @media (min-width: 54rem) {
+  @media (min-width: 46rem) {
     .hero:has(.portrait) {
-      grid-template-columns: minmax(0, 1fr) 18rem;
-      gap: var(--section-space);
+      grid-template-columns: minmax(0, 1fr) clamp(12rem, 26vw, 18rem);
+      gap: var(--space-l);
     }
   }
   .portrait {
     width: min(100%, 18rem);
     height: auto;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    object-position: center 35%;
+    border-radius: var(--corner);
   }
 
   .record + .record, .about-copy + .about-copy {
     margin-top: var(--space-m);
   }
 
-  .record-heading {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 0.25rem var(--space-s);
-    margin-bottom: 0.35rem;
+  .band {
+    padding-block: var(--section-padding);
+    border-top: var(--rule);
   }
 
-  .record-heading h3 {
+  .background-columns, .about-columns {
+    display: grid;
+    gap: var(--space-l);
+  }
+
+  .background-columns {
+    margin-top: var(--space-m);
+  }
+
+  .record {
+    margin-top: var(--space-s);
+  }
+
+  .record h4, .minor-title {
+    margin: 0 0 0.3rem;
     font-size: var(--type-entry);
     font-weight: 560;
     letter-spacing: var(--tracking-heading);
   }
 
-  .period, .detail {
+  .detail, .about-copy, .capabilities dd {
     color: var(--color-muted);
-    font-size: 0.9rem;
   }
 
-  p + .detail {
-    margin-top: 0.3rem;
+  .record p + .detail, .capabilities dd {
+    margin: 0.25rem 0 0;
   }
 
   .about-copy {
-    max-width: 55ch;
+    max-width: 52ch;
+    margin-top: var(--space-s);
     font-size: var(--type-body);
-    line-height: 1.65;
-  }
-
-  .capabilities, .capabilities dd, .contact-links {
-    margin: 0;
+    line-height: 1.6;
   }
 
   .capabilities {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
-    gap: var(--space-m);
+    margin: 0;
+  }
+
+  .capabilities div {
+    padding-block: var(--space-s);
+  }
+
+  .capabilities div + div {
+    border-top: var(--rule);
   }
 
   .capabilities dt {
-    font-weight: 550;
-    margin-bottom: 0.35rem;
+    font-weight: 510;
   }
 
-  .capabilities dd {
-    color: var(--color-muted);
+  .contact {
+    background: var(--color-surface);
+    padding: var(--space-m) var(--space-l);
+    border-radius: var(--corner);
+  }
+
+  @media (min-width: 44rem) {
+    .background-columns {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--column-gap);
+    }
+
+    .about-columns:has(> section + section) {
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    }
   }
 
   .contact-links {
+    margin: var(--space-s) 0 0;
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-m);
@@ -270,7 +324,6 @@ const [portrait] = Object.values(import.meta.glob<ImageMetadata>('/src/assets/pr
     align-items: center;
     gap: 0.4em;
     min-height: 2.75rem;
-    font-size: var(--type-entry);
+    font-size: 1rem;
   }
-
 </style>

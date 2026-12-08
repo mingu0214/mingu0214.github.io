@@ -15,20 +15,20 @@ Open the local URL printed by Astro. Save your edits and the preview updates. Ru
 
 ## Edit personal information
 
-Open [profile.json](src/data/profile.json). Change the values in double quotes and preserve the keys and commas. The name appears in the header, footer, and page title. The identifier, greeting, headline, and introduction form the hero. The introduction also supplies the page description. Edit the paragraphs in `about` to update About me.
+Open [profile.json](src/data/profile.json). Change the values in double quotes and preserve the keys and commas. The name appears in the header, footer, and page title. The identifier, greeting, headline, and introduction form the hero. The introduction also supplies the page description. Edit the paragraphs in `about` to update “Beyond the code.”.
 
 ## Update homepage sections
 
-Each JSON list displays in file order. To add an entry, copy an existing object and edit its values. Move the whole object to reorder it, or remove it to delete it. An empty list hides its section and any associated navigation link.
+Each JSON list displays in file order. To add an entry, copy an existing object and edit its values. Move the whole object to reorder it, or remove it to delete it. Empty lists hide their entries. Background appears when experience or education is present. Contact appears when a contact destination or the résumé PDF is available.
 
 | Section | Source | Editable fields |
 | --- | --- | --- |
 | Professional experience | [experience.json](src/data/experience.json) | Organization, role, period, and optional lines in the `details` array. Use `[]` for no extra lines. |
 | Education | [education.json](src/data/education.json) | Institution, degree, period, and detail lines for emphasis, minor, or other confirmed information. |
 | Technical capabilities | [capabilities.json](src/data/capabilities.json) | Group name in `area` and an ordered list of technologies in `items`. |
-| Contact | [contact.json](src/data/contact.json) | A link label and its destination in `href`. Use a complete HTTPS address or a `mailto:` link. |
+| Contact | [contact.json](src/data/contact.json) | A link label and its destination in `href`. Use a complete HTTPS address or a `mailto:` link. GitHub and LinkedIn profile links also appear in the hero. |
 
-**Résumé and portrait.** Create `src/assets/profile/` and place your PDF at `src/assets/profile/resume.pdf` to enable the résumé navigation link. Add a genuine photo at `src/assets/profile/portrait.webp` to enable the portrait beside the hero on desktop. Replace either file in place to update it. Run a fresh build after adding or removing a file.
+**Résumé and portrait.** Create `src/assets/profile/` and place your PDF at `src/assets/profile/resume.pdf` to enable the résumé links in navigation and Contact. Add a genuine photo at `src/assets/profile/portrait.webp` to enable the portrait beside the hero on tablet and desktop. The portrait uses a 3:4 crop, with the face best positioned in the upper half. Replace either file in place to update it. Run a fresh build after adding or removing a file.
 
 ## Edit selected work
 
@@ -46,7 +46,7 @@ Each folder in [src/content/projects](src/content/projects) represents one proje
 
 **Add or replace an image.** Put a screenshot or photo in the project's folder. Follow the indentation in the [CampusConnect entry](src/content/projects/campusconnect/index.md). Its `./events.png` path points to the file beside it. The homepage shows a wide crop from the top of the image. Preview it on a narrow screen as well as a wide one. Astro produces responsive WebP sizes during the build.
 
-**Remove or reorder.** Remove a project's folder to take it off the homepage. Change `order` to move an entry. To keep a project but remove its image, remove the whole `image` block and the unused image file. The preview will use the text-led layout.
+**Remove or reorder.** Remove a project's folder to take it off the homepage. Change `order` to move an entry. To keep a project but remove its image, remove the whole `image` block and the unused image file. The project description will occupy the same preview area as a project image, above its category and title. For IM200, place a cleared screenshot at `src/content/projects/im200-sheet-mapper/preview.png` and set `image.src` to `./preview.png` with a descriptive `image.alt`.
 
 When case-study pages are introduced, write the narrative beneath the closing `---` in the same file. The current homepage uses the fields above it.
 
@@ -57,7 +57,6 @@ Edit the custom properties in [global.css](src/styles/global.css) for shared col
 | File | Purpose |
 | --- | --- |
 | [index.astro](src/pages/index.astro) | Arranges homepage sections in reading order and builds navigation from available content. |
-| [HomepageSection.astro](src/components/HomepageSection.astro) | Shares the heading, divider, and column layout across the lower sections. |
 | [ProjectPreview.astro](src/components/ProjectPreview.astro) | Renders each project's text and optional image. |
 | [BaseLayout.astro](src/layouts/BaseLayout.astro) | Defines document metadata, navigation, skip link, and footer. |
 | [content.config.ts](src/content.config.ts) | Defines and validates the required project fields. |

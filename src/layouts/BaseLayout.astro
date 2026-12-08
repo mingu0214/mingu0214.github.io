@@ -5,13 +5,11 @@ import profile from '../data/profile.json';
 interface Props {
   title: string;
   description: string;
+  resumeUrl?: string;
   navigation: { label: string; href: string }[];
 }
 
-const { title, description, navigation } = Astro.props;
-const [resumeUrl] = Object.values(import.meta.glob<string>('/src/assets/profile/resume.pdf', {
-  eager: true, import: 'default', query: '?url&no-inline',
-}));
+const { title, description, navigation, resumeUrl } = Astro.props;
 ---
 
 <!doctype html>
@@ -86,7 +84,6 @@ const [resumeUrl] = Object.values(import.meta.glob<string>('/src/assets/profile/
   }
 
   .site-footer {
-    border-top: var(--rule);
     padding-block: 0.5rem;
     color: var(--color-muted);
     font-size: 0.8125rem;
