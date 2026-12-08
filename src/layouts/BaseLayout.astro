@@ -1,12 +1,14 @@
 ---
 import '../styles/global.css';
+import profile from '../data/profile.json';
 
 interface Props {
   title: string;
   description: string;
+  hasProjects: boolean;
 }
 
-const { title, description } = Astro.props;
+const { title, description, hasProjects } = Astro.props;
 ---
 
 <!doctype html>
@@ -20,17 +22,17 @@ const { title, description } = Astro.props;
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <header id="top" class="site-header container" tabindex="-1">
-      <a class="wordmark" href="/">Mingu Ji</a>
+      <a class="wordmark" href="/">{profile.name}</a>
       <nav aria-label="Primary">
-        <a href="/#selected-work">Selected Work</a>
-        <a href="https://github.com/mingu0214">GitHub <span aria-hidden="true">↗</span></a>
+        {hasProjects && <a href="/#selected-work">Work</a>}
+        <a href={profile.links.github}>GitHub <span aria-hidden="true">↗</span></a>
       </nav>
     </header>
     <main id="main" class="container" tabindex="-1">
       <slot />
     </main>
     <footer class="site-footer container">
-      <small>© {new Date().getUTCFullYear()} Mingu Ji</small>
+      <small>© {new Date().getUTCFullYear()} {profile.name}</small>
       <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
     </footer>
   </body>
@@ -47,13 +49,13 @@ const { title, description } = Astro.props;
   }
 
   .site-header {
-    min-height: clamp(4.75rem, 8vw, 6.25rem);
+    min-height: clamp(4rem, 6vw, 4.75rem);
     border-bottom: var(--rule);
   }
 
   .wordmark {
-    font-family: var(--font-display);
-    font-size: clamp(1.65rem, 3vw, 2rem);
+    font-size: 1.3rem;
+    font-weight: 620;
     line-height: 1;
     letter-spacing: -0.045em;
   }
@@ -63,6 +65,7 @@ const { title, description } = Astro.props;
     flex-wrap: wrap;
     gap: var(--space-s) clamp(1rem, 3vw, 2.5rem);
     font-size: 0.875rem;
+    color: var(--color-muted);
   }
 
   .site-header a,
@@ -81,7 +84,7 @@ const { title, description } = Astro.props;
 
   .site-footer {
     border-top: var(--rule);
-    padding-block: var(--space-s);
+    padding-block: 0.5rem;
     color: var(--color-muted);
     font-size: 0.8125rem;
   }

@@ -1,23 +1,33 @@
+@font-face {
+  font-family: Geist;
+  src: url("../assets/fonts/geist-latin-variable.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
 :root {
   color-scheme: light;
-  --color-paper: #f8f7f2;
-  --color-ink: #262722;
-  --color-muted: #575952;
-  --color-emphasis: #4b5043;
-  --color-line: #cbc9be;
+  --color-paper: #f8f8f5;
+  --color-surface: #edeee8;
+  --color-ink: #20231f;
+  --color-muted: #535951;
+  --color-line: #cdcec6;
   --color-focus: #38513f;
-  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-display: Baskerville, "Iowan Old Style", "Palatino Linotype", Georgia, serif;
-  --type-headline: clamp(2.25rem, 1.67rem + 2.6vw, 3.875rem);
-  --type-body: clamp(1rem, 0.94rem + 0.25vw, 1.125rem);
-  --type-project: clamp(1.5rem, 1.15rem + 1.25vw, 2.25rem);
+  --font-body: Geist, system-ui, sans-serif;
+  --type-headline: clamp(2.25rem, 1.9rem + 1.55vw, 3.125rem);
+  --type-lead: clamp(1.375rem, 1.18rem + 0.76vw, 1.875rem);
+  --type-body: clamp(1rem, 0.96rem + 0.18vw, 1.125rem);
+  --type-project: clamp(1.3rem, 1.16rem + 0.56vw, 1.65rem);
+  --type-section: clamp(1.4rem, 1.2rem + 0.7vw, 1.75rem);
+  --type-meta: 0.8125rem;
+  --tracking-heading: -0.035em;
   --space-s: 0.75rem;
-  --space-m: clamp(1.25rem, 2.5vw, 2rem);
-  --space-l: clamp(1.75rem, 4vw, 3.5rem);
-  --section-inset: clamp(2rem, 4.75vw, 4.5rem);
-  --section-space: clamp(3.25rem, 8.25vw, 7.5rem);
-  --content-width: 75rem;
-  --page-gutter: clamp(1.25rem, 6vw, 6rem);
+  --space-m: clamp(1rem, 2vw, 1.5rem);
+  --space-l: clamp(1.5rem, 3vw, 2.5rem);
+  --section-space: clamp(2.25rem, 4.5vw, 4rem);
+  --content-width: 74rem;
+  --page-gutter: clamp(1.25rem, 5vw, 4.5rem);
   --rule: 1px solid var(--color-line);
 }
 
@@ -43,7 +53,7 @@ main {
   overflow-wrap: anywhere;
 }
 
-h1, h2, p {
+h1, h2, h3, p {
   margin: 0;
 }
 
