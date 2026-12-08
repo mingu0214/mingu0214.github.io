@@ -1,4 +1,11 @@
 ---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import HomepageSection from '../components/HomepageSection.astro';
+import experience from '../data/experience.json';
+import education from '../data/education.json';
+import capabilities from '../data/capabilities.json';
+import contacts from '../data/contact.json';
 import { getCollection } from 'astro:content';
 import ProjectPreview from '../components/ProjectPreview.astro';
 import profile from '../data/profile.json';
@@ -7,24 +14,33 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 const projects = await getCollection('projects');
 projects.sort((a, b) => a.data.order - b.data.order || a.id.localeCompare(b.id));
 const hasProjects = projects.length > 0;
+const navigation = [
+  { label: 'Work', href: '/#selected-work', visible: hasProjects },
+  { label: 'Experience', href: '/#experience', visible: experience.length > 0 },
+  { label: 'About', href: '/#about', visible: profile.about.length > 0 },
+  { label: 'Contact', href: '/#contact', visible: contacts.length > 0 },
+].filter((link) => link.visible);
+
+const [portrait] = Object.values(import.meta.glob<ImageMetadata>('/src/assets/profile/portrait.webp', {
+  eager: true, import: 'default',
+}));
 ---
 
-<BaseLayout title={profile.name} description={profile.introduction} hasProjects={hasProjects}>
+<BaseLayout title={profile.name} description={profile.introduction} navigation={navigation}>
   <section class="hero" aria-labelledby="intro-title">
-    <div class="hero-heading">
+    <div class="hero-copy">
       <p class="identifier">{profile.identifier}</p>
       <h1 id="intro-title">{profile.greeting}</h1>
       <p class="headline">{profile.headline}</p>
-    </div>
-    <div class="hero-detail">
-      <p>{profile.introduction}</p>
+      <p class="hero-detail">{profile.introduction}</p>
       <div class="hero-links">
         {hasProjects && (
           <a class="work-link" href="#selected-work">Explore my work <span aria-hidden="true">↓</span></a>
         )}
-        <a href={profile.links.github}>GitHub <span aria-hidden="true">↗</span></a>
+        {contacts.length > 0 && <a href="#contact">Contact <span aria-hidden="true">↓</span></a>}
       </div>
     </div>
+    {portrait && <Image class="portrait" src={portrait} alt={profile.name} width={320} format="webp" />}
   </section>
 
   {hasProjects && (
@@ -35,12 +51,57 @@ const hasProjects = projects.length > 0;
       </div>
     </section>
   )}
+  {experience.length > 0 && (
+    <HomepageSection id="experience" title="Professional experience">
+      {experience.map((entry) => (
+        <article class="record">
+          <div class="record-heading"><h3>{entry.organization}</h3><p class="period">{entry.period}</p></div>
+          <p>{entry.role}</p>
+          {entry.details.map((detail) => <p class="detail">{detail}</p>)}
+        </article>
+      ))}
+    </HomepageSection>
+  )}
+  {education.length > 0 && (
+    <HomepageSection id="education" title="Education">
+      {education.map((entry) => (
+        <article class="record">
+          <div class="record-heading"><h3>{entry.institution}</h3><p class="period">{entry.period}</p></div>
+          <p>{entry.degree}</p>
+          {entry.details.map((detail) => <p class="detail">{detail}</p>)}
+        </article>
+      ))}
+    </HomepageSection>
+  )}
+  {profile.about.length > 0 && (
+    <HomepageSection id="about" title="About me">
+      {profile.about.map((paragraph) => <p class="about-copy">{paragraph}</p>)}
+    </HomepageSection>
+  )}
+  {capabilities.length > 0 && (
+    <HomepageSection id="capabilities" title="Technical capabilities">
+      <dl class="capabilities">
+        {capabilities.map(({ area, items }) => (
+          <div><dt>{area}</dt><dd>{items.join(' · ')}</dd></div>
+        ))}
+      </dl>
+    </HomepageSection>
+  )}
+  {contacts.length > 0 && (
+    <HomepageSection id="contact" title="Contact">
+      <ul class="contact-links" role="list">
+        {contacts.map(({ label, href }) => (
+          <li><a href={href}>{label} <span aria-hidden="true">↗</span></a></li>
+        ))}
+      </ul>
+    </HomepageSection>
+  )}
 </BaseLayout>
 
 <style>
   .hero {
     display: grid;
-    align-items: end;
+    align-items: center;
     gap: var(--space-m);
     padding-block: var(--section-space);
   }
@@ -62,7 +123,7 @@ const hasProjects = projects.length > 0;
   }
 
   .headline {
-    max-width: 28ch;
+    max-width: 38ch;
     font-size: var(--type-lead);
     letter-spacing: var(--tracking-heading);
     line-height: 1.24;
@@ -70,7 +131,8 @@ const hasProjects = projects.length > 0;
   }
 
   .hero-detail {
-    max-width: 49ch;
+    margin-top: var(--space-s);
+    max-width: 61ch;
     color: var(--color-muted);
     font-size: var(--type-body);
     line-height: 1.55;
@@ -132,9 +194,83 @@ const hasProjects = projects.length > 0;
   }
 
   @media (min-width: 54rem) {
-    .hero {
-      grid-template-columns: 1.2fr 1fr;
+    .hero:has(.portrait) {
+      grid-template-columns: minmax(0, 1fr) 18rem;
       gap: var(--section-space);
     }
   }
+  .portrait {
+    width: min(100%, 18rem);
+    height: auto;
+  }
+
+  .record + .record, .about-copy + .about-copy {
+    margin-top: var(--space-m);
+  }
+
+  .record-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.25rem var(--space-s);
+    margin-bottom: 0.35rem;
+  }
+
+  .record-heading h3 {
+    font-size: var(--type-entry);
+    font-weight: 560;
+    letter-spacing: var(--tracking-heading);
+  }
+
+  .period, .detail {
+    color: var(--color-muted);
+    font-size: 0.9rem;
+  }
+
+  p + .detail {
+    margin-top: 0.3rem;
+  }
+
+  .about-copy {
+    max-width: 55ch;
+    font-size: var(--type-body);
+    line-height: 1.65;
+  }
+
+  .capabilities, .capabilities dd, .contact-links {
+    margin: 0;
+  }
+
+  .capabilities {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: var(--space-m);
+  }
+
+  .capabilities dt {
+    font-weight: 550;
+    margin-bottom: 0.35rem;
+  }
+
+  .capabilities dd {
+    color: var(--color-muted);
+  }
+
+  .contact-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-m);
+    padding: 0;
+    list-style: none;
+  }
+
+  .contact-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    min-height: 2.75rem;
+    font-size: var(--type-entry);
+  }
+
 </style>

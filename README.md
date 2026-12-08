@@ -15,7 +15,20 @@ Open the local URL printed by Astro. Save your edits and the preview updates. Ru
 
 ## Edit personal information
 
-Open [profile.json](src/data/profile.json). Change the values in double quotes and preserve the keys and commas. The name appears in the header, footer, and page title. The identifier, greeting, headline, and introduction form the hero. The introduction also supplies the page description. Changing `links.github` updates both GitHub links.
+Open [profile.json](src/data/profile.json). Change the values in double quotes and preserve the keys and commas. The name appears in the header, footer, and page title. The identifier, greeting, headline, and introduction form the hero. The introduction also supplies the page description. Edit the paragraphs in `about` to update About me.
+
+## Update homepage sections
+
+Each JSON list displays in file order. To add an entry, copy an existing object and edit its values. Move the whole object to reorder it, or remove it to delete it. An empty list hides its section and any associated navigation link.
+
+| Section | Source | Editable fields |
+| --- | --- | --- |
+| Professional experience | [experience.json](src/data/experience.json) | Organization, role, period, and optional lines in the `details` array. Use `[]` for no extra lines. |
+| Education | [education.json](src/data/education.json) | Institution, degree, period, and detail lines for emphasis, minor, or other confirmed information. |
+| Technical capabilities | [capabilities.json](src/data/capabilities.json) | Group name in `area` and an ordered list of technologies in `items`. |
+| Contact | [contact.json](src/data/contact.json) | A link label and its destination in `href`. Use a complete HTTPS address or a `mailto:` link. |
+
+**Résumé and portrait.** Create `src/assets/profile/` and place your PDF at `src/assets/profile/resume.pdf` to enable the résumé navigation link. Add a genuine photo at `src/assets/profile/portrait.webp` to enable the portrait beside the hero on desktop. Replace either file in place to update it. Run a fresh build after adding or removing a file.
 
 ## Edit selected work
 
@@ -43,7 +56,8 @@ Edit the custom properties in [global.css](src/styles/global.css) for shared col
 
 | File | Purpose |
 | --- | --- |
-| [index.astro](src/pages/index.astro) | Arranges the hero and the sorted project collection. |
+| [index.astro](src/pages/index.astro) | Arranges homepage sections in reading order and builds navigation from available content. |
+| [HomepageSection.astro](src/components/HomepageSection.astro) | Shares the heading, divider, and column layout across the lower sections. |
 | [ProjectPreview.astro](src/components/ProjectPreview.astro) | Renders each project's text and optional image. |
 | [BaseLayout.astro](src/layouts/BaseLayout.astro) | Defines document metadata, navigation, skip link, and footer. |
 | [content.config.ts](src/content.config.ts) | Defines and validates the required project fields. |
@@ -59,8 +73,6 @@ npm run preview
 
 The checker validates Astro and TypeScript. The build validates the project entries and generates the static site in `dist/`. Open the preview URL to inspect the production output.
 
-## Future sections and publishing
+## Publishing
 
-Add experience, education, and technical capabilities as separate, ordered data files in `src/data/` when their sections are implemented. Keep editing instructions here beside the instructions for profile content. When the résumé link is added, document the PDF's stable path so it can be replaced in place.
-
-This milestone runs locally on the feature branch. The production build is ready to preview in `dist/`. Add the GitHub Pages release steps here when the deployment workflow is introduced.
+This branch is for local review. The build writes to `dist/`. Production deployment instructions belong here when the GitHub Pages workflow is implemented.

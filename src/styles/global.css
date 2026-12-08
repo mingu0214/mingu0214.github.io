@@ -20,6 +20,8 @@
   --type-body: clamp(1rem, 0.96rem + 0.18vw, 1.125rem);
   --type-project: clamp(1.3rem, 1.16rem + 0.56vw, 1.65rem);
   --type-section: clamp(1.4rem, 1.2rem + 0.7vw, 1.75rem);
+  --type-entry: clamp(1.1rem, 1rem + 0.5vw, 1.4rem);
+  --section-padding: clamp(1.75rem, 3vw, 2.75rem);
   --type-meta: 0.8125rem;
   --tracking-heading: -0.035em;
   --space-s: 0.75rem;

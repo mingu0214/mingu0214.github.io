@@ -5,10 +5,13 @@ import profile from '../data/profile.json';
 interface Props {
   title: string;
   description: string;
-  hasProjects: boolean;
+  navigation: { label: string; href: string }[];
 }
 
-const { title, description, hasProjects } = Astro.props;
+const { title, description, navigation } = Astro.props;
+const [resumeUrl] = Object.values(import.meta.glob<string>('/src/assets/profile/resume.pdf', {
+  eager: true, import: 'default', query: '?url&no-inline',
+}));
 ---
 
 <!doctype html>
@@ -22,10 +25,10 @@ const { title, description, hasProjects } = Astro.props;
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <header id="top" class="site-header container" tabindex="-1">
-      <a class="wordmark" href="/">{profile.name}</a>
+      <a class="wordmark" href="/#top">{profile.name}</a>
       <nav aria-label="Primary">
-        {hasProjects && <a href="/#selected-work">Work</a>}
-        <a href={profile.links.github}>GitHub <span aria-hidden="true">↗</span></a>
+        {navigation.map(({ label, href }) => <a href={href}>{label}</a>)}
+        {resumeUrl && <a class="resume" href={resumeUrl}>Résumé <span class="format">PDF</span></a>}
       </nav>
     </header>
     <main id="main" class="container" tabindex="-1">
@@ -87,6 +90,28 @@ const { title, description, hasProjects } = Astro.props;
     padding-block: 0.5rem;
     color: var(--color-muted);
     font-size: 0.8125rem;
+  }
+
+  .resume {
+    padding-inline: 0.75rem;
+    border: var(--rule);
+    border-radius: 0.25rem;
+  }
+
+  .format {
+    font-size: 0.7em;
+  }
+
+  @media (max-width: 36rem) {
+    .site-header {
+      align-items: flex-start;
+      flex-direction: column;
+      padding-block: 0.35rem;
+    }
+
+    nav {
+      gap: 0.25rem 1.25rem;
+    }
   }
 
   small {

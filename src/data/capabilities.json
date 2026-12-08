@@ -1,0 +1,17 @@
+[
+  {
+    "area": "Web development",
+    "items": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ]
+  },
+  {
+    "area": "Application development",
+    "items": [
+      "Node.js",
+      "JSON data storage"
+    ]
+  }
+]

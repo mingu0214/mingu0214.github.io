@@ -3,8 +3,8 @@
   "identifier": "Information science · Artificial intelligence",
   "greeting": "Hi, I'm Mingu.",
   "headline": "Building practical software for real-world problems.",
-  "introduction": "I'm an Information Science student at the University of Arizona, exploring the intersection of AI, software engineering, and product development.",
-  "links": {
-    "github": "https://github.com/mingu0214"
-  }
+  "introduction": "I'm an Information Science student at the University of Arizona with a focus on artificial intelligence.",
+  "about": [
+    "What interests me most about technology is how people use it. I’m drawn to the point where a practical problem becomes a product idea, and to the engineering decisions that bring that idea to life."
+  ]
 }
