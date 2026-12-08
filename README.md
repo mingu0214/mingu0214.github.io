@@ -78,4 +78,17 @@ The checker validates Astro and TypeScript. The build validates the project entr
 
 ## Publishing
 
-This branch is for local review. The build writes to `dist/`. Production deployment instructions belong here when the GitHub Pages workflow is implemented.
+The production site is [mingu0214.github.io](https://mingu0214.github.io/). Astro builds a static site at the root path `/`. The [GitHub Pages workflow](.github/workflows/pages.yml) checks and builds pull requests to `main`, and deploys only successful builds from `main`.
+
+### First release
+
+1. On GitHub, open the repository's **Settings → Pages**. Under **Build and deployment → Source**, choose **GitHub Actions**. [GitHub Pages setup guide](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site#publishing-with-a-custom-github-actions-workflow)
+2. Push the reviewed release branch, open a pull request into `main`, and review the changed files and **Check and build** result. Merge the pull request when it is ready to publish.
+3. Open **Actions → GitHub Pages** and check the run for the new commit on `main`. When **Publish to GitHub Pages** succeeds, open the production URL and check the homepage, navigation, and project image.
+
+### Future content updates
+
+1. Create a new branch from the latest `main`. Make the edits in the data or project files described above.
+2. Run `npm run check` and `npm run build`. Review the output with `npm run preview`. Check that any new links work and any downloads, screenshots, and photos are ready for public release.
+3. Commit the source files, push the branch, and open a pull request into `main`. After review and a passing build, merge it. The push to `main` starts the deployment.
+4. Confirm the run in **Actions → GitHub Pages** and check the live site. To retry, rerun the failed run or choose **Run workflow** on `main`.

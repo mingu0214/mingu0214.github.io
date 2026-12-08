@@ -1,4 +1,28 @@
+# Dependencies, generated output, and caches
 node_modules/
 dist/
 .astro/
+.vite/
+.cache/
+.npm/
+coverage/
+*.tsbuildinfo
+
+# Local credentials and environment files
+.env
+.env.*
+!.env.example
+.envrc
+.npmrc
+secrets/
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Local development artifacts
+*.log
+.vscode/
+.idea/
 .DS_Store
+*.swp
